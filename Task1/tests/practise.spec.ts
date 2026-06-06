@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, request } from '@playwright/test';
 import { AccountController } from '../src/api/accountController';
 import { generateUserData } from '../src/utils/dataGenerateUtils';
 import { BooksController } from '../src/api/booksController';
@@ -94,6 +94,38 @@ test.describe('Book', () => {
     expect(getUserResponse.body?.books.length).toBe(1);
     expect(getUserResponse.body?.books[0].isbn).toBe(firstBookIsbn);
   });
+
+  test('Replace a book', async ({ request }) => {
+    const bookAPI = new BooksController(request);
+    const getBookResponse = await bookAPI.getBooks();
+    expect(getBookResponse.status).toBe(200);
+
+    const firstBookIsbn = getBookResponse.body?.books[0].isbn;
+    const secondBookIsbn = getBookResponse.body?.books[1].isbn;
+
+    let bookData: BooksCredentials = {
+        userId: userId!,
+        collectionOfIsbns: [{ isbn: firstBookIsbn }]
+    };
+    let addBookResponse = await bookAPI.addBookToCollection(bookData, userToken!);
+    expect(addBookResponse.status).toBe(201); 
+
+    const accountAPI = new AccountController(request);
+    let getUserResponse = await accountAPI.getUser(userId!, userToken!);
+    expect(getUserResponse.status).toBe(200);
+    expect(getUserResponse.body?.books.length).toBe(1);
+    expect(getUserResponse.body?.books[0].isbn).toBe(firstBookIsbn);
+
+    const putResponse = await bookAPI.replaceBook(firstBookIsbn, secondBookIsbn, userId!, userToken!);
+    
+    expect(putResponse.status).toBe(200); 
+
+    getUserResponse = await accountAPI.getUser(userId!, userToken!);
+    expect(getUserResponse.status).toBe(200);
+    
+    expect(getUserResponse.body?.books.length).toBe(1);
+    expect(getUserResponse.body?.books[0].isbn).toBe(secondBookIsbn); 
+});
 
   test.afterEach(async ({ request }) => {
         if (!userId || !userToken) return;
