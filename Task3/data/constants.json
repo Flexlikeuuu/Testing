@@ -1,0 +1,23 @@
+{
+    "defaultTextEditor": "The world’s first rich text editor in the cloud",
+    "textBoxData": {
+        "Email": "1234@gmail.com",
+        "FullName":  "Alex",
+        "CurrentAddress": "Minsk city Gorod street",
+        "PermanentAddress": "Minsk"
+    },
+    "checkBoxResultText": "\ndesktop\nnotes\ncommands",
+    "fileNameUpload": "text.txt",
+    "webTablesData" : {
+        "firstName": "Kirill",
+        "lastName": "Stepanenko",
+        "email": "12@gmail.com",
+        "age": "32",
+        "salary": "1200",
+        "department": "Minsk State Department",
+        "newLastName": "Zakrevskiy"
+    },
+    "frameText": "This is a sample page",
+    "toolTipText": "You hovered over the Button",
+    "dragDropText": "Dropped!"
+}
