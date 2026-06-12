@@ -6,6 +6,7 @@ export class DemoMainPage extends BasePage {
   private readonly alertFrameButton: Locator;
   private readonly widgetsButton: Locator;
   private readonly interactionsButton: Locator;
+  private readonly formsButton: Locator;
 
   constructor(page: Page) {
     super(page, "https://demoqa.com/");
@@ -13,6 +14,7 @@ export class DemoMainPage extends BasePage {
     this.alertFrameButton = page.locator('//*[@href = "/alertsWindows"]');
     this.widgetsButton = page.locator('//*[@href = "/widgets"]');
     this.interactionsButton = page.locator('//*[@href = "/interaction"]');
+    this.formsButton = page.locator('//*[@href = "/forms"]');
   }
 
   async verifyPageOpened(): Promise<void> {
@@ -33,5 +35,9 @@ export class DemoMainPage extends BasePage {
 
   async clickInteraction(): Promise<void> {
     await this.interactionsButton.click();
+  }
+
+  async clickForms(): Promise<void> {
+    await this.formsButton.click();
   }
 }

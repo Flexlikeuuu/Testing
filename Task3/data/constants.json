@@ -19,5 +19,17 @@
     },
     "frameText": "This is a sample page",
     "toolTipText": "You hovered over the Button",
-    "dragDropText": "Dropped!"
+    "dragDropText": "Dropped!",
+    "practiceFormData" : {
+        "firstName": "Alex",
+        "lastName": "Sokol",
+        "email": "123@mail.ru",
+        "mobileNumber": "1234567890"
+    },
+    "tabsText": {
+        "whatTab": "Lorem Ipsum is simply dummy text of the printing and typesetting industry",
+        "originTab": "Contrary to popular belief, Lorem Ipsum is not simply random text",
+        "useTab": "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout"
+    },
+    "errorText": "This page returned a 500 status code."
 }
