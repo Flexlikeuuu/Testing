@@ -37,7 +37,7 @@ import { DynamicPropertiesPage } from "../pages/DemoDynamicProperties.Page";
 import { BrokenLinksPage } from "../pages/DemoBrokenLinks.Page";
 import { ErrorPage } from "../pages/Demo500Error.Page";
 
-test.describe("Select Menu Interaction", async () => {
+test.describe("Select Menu Interaction", () => {
   test("Select Element", async ({ page }) => {
     const myPage = new SelectMenuPage(page);
 
@@ -50,7 +50,7 @@ test.describe("Select Menu Interaction", async () => {
   });
 });
 
-test.describe("DemoQA interaction with elements", async () => {
+test.describe("DemoQA interaction with elements", () => {
   test.beforeEach(async ({ page }) => {
     const demoMainPage = new DemoMainPage(page);
     await demoMainPage.openPage();
@@ -151,7 +151,7 @@ test.describe("DemoQA interaction with elements", async () => {
     expect(successText).toBe("Impressive");
   });
 
-  test.describe("Tables Interaction", async () => {
+  test.describe("Tables Interaction", () => {
     test.beforeEach(async ({ page }) => {
       const elementsPage = new DemoElementsPage(page);
       await elementsPage.clickWebTables();
@@ -189,7 +189,7 @@ test.describe("DemoQA interaction with elements", async () => {
   });
 });
 
-test.describe("Alerts, Frame & Windows Interaction", async () => {
+test.describe("Alerts, Frame & Windows Interaction", () => {
   test.beforeEach(async ({ page }) => {
     const demoMainPage = new DemoMainPage(page);
     await demoMainPage.openPage();
@@ -199,7 +199,7 @@ test.describe("Alerts, Frame & Windows Interaction", async () => {
     await alertsFormsPage.verifyPageOpened();
   });
 
-  test.describe("Alerts", async () => {
+  test.describe("Alerts", () => {
     test.beforeEach(async ({ page }) => {
       const alertsFormsPage = new AlertsFormsPage(page);
       await alertsFormsPage.clickAlertsButton();
@@ -238,7 +238,7 @@ test.describe("Alerts, Frame & Windows Interaction", async () => {
   });
 });
 
-test.describe("Widgets", async () => {
+test.describe("Widgets", () => {
   test.beforeEach(async ({ page }) => {
     const demoMainPage = new DemoMainPage(page);
     await demoMainPage.openPage();
@@ -292,7 +292,7 @@ test.describe("Widgets", async () => {
   });
 });
 
-test.describe("Interactions", async () => {
+test.describe("Interactions", () => {
   test.beforeEach(async ({ page }) => {
     const demoMainPage = new DemoMainPage(page);
     await demoMainPage.openPage();
@@ -326,7 +326,7 @@ test.describe("Interactions", async () => {
   });
 });
 
-test.describe("Forms", async () => {
+test.describe("Forms", () => {
   test.beforeEach(async ({ page }) => {
     const demoMainPage = new DemoMainPage(page);
     await demoMainPage.openPage();

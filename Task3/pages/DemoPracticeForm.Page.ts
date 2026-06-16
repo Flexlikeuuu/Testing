@@ -19,7 +19,7 @@ export class PracticeFormPage extends BasePage {
   private readonly modalTable: Locator;
 
   constructor(page: Page) {
-    super(page, "https://demoqa.com/automation-practice-form");
+    super(page, "/automation-practice-form");
     this.textCenter = page.locator(".text-center");
     this.firstNameField = page.locator("#firstName");
     this.lastNameField = page.locator("#lastName");

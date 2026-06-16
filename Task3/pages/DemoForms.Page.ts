@@ -5,8 +5,8 @@ export class FormsPage extends BasePage {
   private readonly practiceForm: Locator;
 
   constructor(page: Page) {
-    super(page, "https://demoqa.com/forms");
-    this.practiceForm = page.locator('//*[@href="/automation-practice-form"]');
+    super(page, "/forms");
+    this.practiceForm = page.locator('a[href="/automation-practice-form"]');
   }
 
   async verifyPageOpened(): Promise<void> {

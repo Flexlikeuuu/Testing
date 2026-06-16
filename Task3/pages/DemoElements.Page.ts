@@ -12,17 +12,15 @@ export class DemoElementsPage extends BasePage {
   private readonly brokenLinksButton: Locator;
 
   constructor(page: Page) {
-    super(page, "https://demoqa.com/elements");
-    this.checkBoxButton = page.locator('//a[@href = "/checkbox"]');
-    this.textBoxButton = page.locator('//a[@href = "/text-box"]');
-    this.buttonsButton = page.locator('//a[@href = "/buttons"]');
-    this.uploadDownloadButton = page.locator('//a[@href = "/upload-download"]');
-    this.webTablesButton = page.locator('//a[@href = "/webtables"]');
-    this.radioButton = page.locator('//a[@href = "/radio-button"]');
-    this.dynamicPropertiesButton = page.locator(
-      '//a[@href = "/dynamic-properties"]',
-    );
-    this.brokenLinksButton = page.locator('//a[@href = "/broken"]');
+    super(page, "/elements");
+    this.checkBoxButton = page.locator('a[href="/checkbox"]');
+    this.textBoxButton = page.locator('a[href="/text-box"]');
+    this.buttonsButton = page.locator('a[href="/buttons"]');
+    this.uploadDownloadButton = page.locator('a[href="/upload-download"]');
+    this.webTablesButton = page.locator('a[href="/webtables"]');
+    this.radioButton = page.locator('a[href="/radio-button"]');
+    this.dynamicPropertiesButton = page.locator('a[href="/dynamic-properties"]');
+    this.brokenLinksButton = page.locator('a[href="/broken"]');
   }
 
   async verifyPageOpened(): Promise<void> {

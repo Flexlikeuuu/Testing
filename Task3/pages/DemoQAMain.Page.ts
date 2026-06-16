@@ -9,12 +9,12 @@ export class DemoMainPage extends BasePage {
   private readonly formsButton: Locator;
 
   constructor(page: Page) {
-    super(page, "https://demoqa.com/");
-    this.elementsButton = page.locator('//*[@href = "/elements"]');
-    this.alertFrameButton = page.locator('//*[@href = "/alertsWindows"]');
-    this.widgetsButton = page.locator('//*[@href = "/widgets"]');
-    this.interactionsButton = page.locator('//*[@href = "/interaction"]');
-    this.formsButton = page.locator('//*[@href = "/forms"]');
+    super(page, "/");
+    this.elementsButton = page.locator('a[href="/elements"]');
+    this.alertFrameButton = page.locator('a[href="/alertsWindows"]');
+    this.widgetsButton = page.locator('a[href="/widgets"]');
+    this.interactionsButton = page.locator('a[href="/interaction"]');
+    this.formsButton = page.locator('a[href="/forms"]');
   }
 
   async verifyPageOpened(): Promise<void> {

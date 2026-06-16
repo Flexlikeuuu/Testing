@@ -7,7 +7,7 @@ export class AlertsPage extends BasePage {
   private readonly confirmAlertButton: Locator;
 
   constructor(page: Page) {
-    super(page, "https://demoqa.com/alerts");
+    super(page, "/alerts");
     this.textCenter = page.locator(".text-center");
     this.alertButton = page.locator("#alertButton");
     this.confirmAlertButton = page.locator("#confirmButton");

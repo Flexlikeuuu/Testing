@@ -3,11 +3,8 @@ import { TinyHomePage } from '../pages/TinyHome.Page';
 import { generateRandomString } from '../utils/utils';
 import { defaultTextEditor } from '../data/constants.json';
 
-console.log(defaultTextEditor);
-
-const randomString: string = generateRandomString();
-
 test('iFrame interaction', async ({page}) => {
+    const randomString: string = generateRandomString();
     const tinyPage = new TinyHomePage(page);
     await tinyPage.openPage();
     await tinyPage.verifyPageVisible();

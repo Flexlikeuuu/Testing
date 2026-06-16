@@ -6,7 +6,7 @@ export class SelectablePage extends BasePage {
   private readonly itemList: Locator;
 
   constructor(page: Page) {
-    super(page, "https://demoqa.com/selectable");
+    super(page, "/selectable");
     this.textCenter = page.locator(".text-center");
     this.itemList = page.locator("#verticalListContainer .list-group-item");
   }

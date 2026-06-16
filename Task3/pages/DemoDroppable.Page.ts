@@ -7,7 +7,7 @@ export class DroppablePage extends BasePage {
   private readonly dropElement: Locator;
 
   constructor(page: Page) {
-    super(page, "https://demoqa.com/droppable");
+    super(page, "/droppable");
     this.textCenter = page.locator(".text-center");
     this.dragElement = page.locator("#draggable");
     this.dropElement = page.locator(".simple-drop-container #droppable");

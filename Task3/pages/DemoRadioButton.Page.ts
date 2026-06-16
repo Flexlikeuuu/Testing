@@ -9,7 +9,7 @@ export class RadioButtonPage extends BasePage {
     private readonly impressiveRadio: Locator;
 
     constructor(page: Page) {
-        super(page, 'https://demoqa.com/radio-button');
+        super(page, '/radio-button');
         this.textCenter = page.locator('.text-center');
         this.yesRadio = page.locator('#yesRadio');
         this.successText = page.locator('.text-success');

@@ -6,10 +6,10 @@ export class BrokenLinksPage extends BasePage {
   private readonly brokenLinkButton: Locator;
 
   constructor(page: Page) {
-    super(page, "https://demoqa.com/broken");
+    super(page, "/broken");
     this.textCenter = page.locator(".text-center");
     this.brokenLinkButton = page.locator(
-      '//*[@href="http://the-internet.herokuapp.com/status_codes/500"]',
+      'a[href="http://the-internet.herokuapp.com/status_codes/500"]',
     );
   }
 

@@ -6,7 +6,7 @@ export class DynamicPropertiesPage extends BasePage {
   private readonly enableButton: Locator;
 
   constructor(page: Page) {
-    super(page, "https://demoqa.com/dynamic-properties");
+    super(page, "/dynamic-properties");
     this.textCenter = page.locator(".text-center");
     this.enableButton = page.locator("#enableAfter");
   }

@@ -8,7 +8,7 @@ export class DownloadUploadPage  extends BasePage {
     private readonly uploadedFilePath: Locator;
 
     constructor(page: Page) {
-        super(page, 'https://demoqa.com/upload-download');
+        super(page, '/upload-download');
         this.textCenter = page.locator('.text-center');
         this.chooseFile = page.locator('#uploadFile');
         this.uploadedFilePath = page.locator('#uploadedFilePath');

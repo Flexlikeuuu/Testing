@@ -10,7 +10,7 @@ export class CheckBoxPage extends BasePage {
     private readonly resultText: Locator;
 
     constructor(page: Page) {
-        super(page, 'https://demoqa.com/check-box');
+        super(page, '/check-box');
         this.textCenter = page.locator('.text-center');
         this.expandButton = page.locator('.rc-tree-switcher');
         this.desktopOption = page.getByTitle('Desktop');

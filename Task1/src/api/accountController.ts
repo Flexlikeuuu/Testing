@@ -1,77 +1,76 @@
 import { APIRequestContext } from "@playwright/test";
-import { TokenResponse, UserCreateResponse, UserCredentials } from "../models/account";
-import { baseURL } from "../models/baseURL";
+import {
+  TokenResponse,
+  UserCreateResponse,
+  UserCredentials,
+} from "../models/account";
 
 export class AccountController {
-    constructor(private request: APIRequestContext) {}
+  constructor(private request: APIRequestContext) {}
 
-    async createUser(credentials: UserCredentials) {
-        const response = await this.request.post(`${baseURL}/Account/v1/User`, {
-            data: credentials,
-            headers: { 'Accept': 'application/json' }
-        });
+  async createUser(credentials: UserCredentials) {
+    const response = await this.request.post("/Account/v1/User", {
+      data: credentials,
+      headers: { Accept: "application/json" },
+    });
 
-        const status = response.status();
+    const status = response.status();
+    const body =
+      status === 201 ? ((await response.json()) as UserCreateResponse) : null;
 
-        const body = (status === 201)
-            ? await response.json() as UserCreateResponse 
-            : null;
+    return { status, body };
+  }
 
-        return { status, body };
-    }
+  async generateToken(credentials: UserCredentials) {
+    const response = await this.request.post("/Account/v1/GenerateToken", {
+      data: credentials,
+      headers: { Accept: "application/json" },
+    });
 
-    async generateToken(credentials: UserCredentials) {
-        const response = await this.request.post(`${baseURL}/Account/v1/GenerateToken`, {
-            data: credentials,
-            headers: { 'Accept': 'application/json' }
-        });
+    const status = response.status();
+    const contentType = response.headers()["content-type"];
 
-        const status = response.status();
-        const contentType = response.headers()['content-type'];
+    const body =
+      status === 200 && contentType?.includes("application/json")
+        ? ((await response.json()) as TokenResponse)
+        : null;
 
-        const body = (status === 200) && contentType?.includes('application/json')
-            ? await response.json() as TokenResponse 
-            : null;
+    return { status, body };
+  }
 
-        return { status, body };
-    }
+  async authorizeUser(credentials: UserCredentials) {
+    const response = await this.request.post("/Account/v1/Authorized", {
+      data: credentials,
+      headers: { Accept: "application/json" },
+    });
 
-    async authorizeUser(credentials: UserCredentials) {
-        const response = await this.request.post(`${baseURL}/Account/v1/Authorized`, {
-            data: credentials,
-            headers: { 'Accept': 'application/json' }
-        });
+    const status = response.status();
+    const body = status === 200 ? ((await response.json()) as boolean) : null;
 
-        const status = response.status();
+    return { status, body };
+  }
 
-        const body = (status === 200)
-            ? await response.json() as boolean 
-            : null;
+  async deleteUser(id: string, token: string) {
+    const response = await this.request.delete(`/Account/v1/User/${id}`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/json",
+      },
+    });
+    return response.status();
+  }
 
-        return { status, body };
-    }
+  async getUser(id: string, token: string) {
+    const response = await this.request.get(`/Account/v1/User/${id}`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
 
-    async deleteUser(id: string, token: string) {
-        const response = await this.request.delete(`${baseURL}/Account/v1/User/${id}`, {
-            headers: {
-                'Authorization': `Bearer ${token}`,
-                'Accept': 'application/json'
-            }
-        });
-        return response.status();
-    };
+    const status = response.status();
+    const body =
+      status === 200 ? ((await response.json()) as UserCreateResponse) : null;
 
-    async getUser(id: string, token: string) {
-        const response = await this.request.get(`${baseURL}/Account/v1/User/${id}`, {
-            headers: {
-                'Authorization': `Bearer ${token}`
-            }
-        });
-        
-        const status = response.status();
-        const body = (status == 200) ? await response.json() as UserCreateResponse : null;
-        
-        return { status, body };
-    };
-
+    return { status, body };
+  }
 }

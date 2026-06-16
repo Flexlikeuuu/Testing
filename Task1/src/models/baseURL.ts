@@ -1,1 +1,0 @@
-export const baseURL: string = "https://bookstore.toolsqa.com";

@@ -7,7 +7,7 @@ export class FramesPage extends BasePage {
   private readonly frameBody: Locator;
 
   constructor(page: Page) {
-    super(page, "https://demoqa.com/frames");
+    super(page, "/frames");
     this.textCenter = page.locator(".text-center");
     this.iFrameLocator = page.frameLocator("#frame1");
     this.frameBody = this.iFrameLocator.locator("#sampleHeading");

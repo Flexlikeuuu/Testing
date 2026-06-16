@@ -14,7 +14,7 @@ export class TextBoxPage extends BasePage {
 
 
     constructor(page: Page) {
-        super(page, 'https://demoqa.com/text-box');
+        super(page, '/text-box');
         this.textCenter = page.locator('.text-center');
         this.nameField = page.locator('#userName');
         this.emailField = page.locator('#userEmail');

@@ -1,14 +1,28 @@
+export interface Book {
+  isbn: string;
+  title: string;
+  subTitle: string;
+  author: string;
+  publish_date: string;
+  publisher: string;
+  pages: number;
+  description: string;
+  website: string;
+}
+
 export interface BooksResponse {
-    books:any[]
-};
+  books: Book[];
+}
 
 export interface BooksCredentials {
-    userId: string;
-    collectionOfIsbns: {
-        isbn: string;
-    }[]; 
+  userId: string;
+  collectionOfIsbns: {
+    isbn: string;
+  }[];
 }
 
 export interface AddBooksResponse {
-    isbn: string
+  books: {
+    isbn: string;
+  }[];
 }

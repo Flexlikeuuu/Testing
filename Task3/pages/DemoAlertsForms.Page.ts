@@ -7,10 +7,10 @@ export class AlertsFormsPage extends BasePage {
   private readonly framesButton: Locator;
 
   constructor(page: Page) {
-    super(page, "https://demoqa.com/alertsWindows");
-    this.alertsButton = page.locator('//a[@href = "/alerts"]');
-    this.modalButton = page.locator('//a[@href = "/modal-dialogs"]');
-    this.framesButton = page.locator('//a[@href = "/frames"]');
+    super(page, "/alertsWindows");
+    this.alertsButton = page.locator('a[href="/alerts"]');
+    this.modalButton = page.locator('a[href="/modal-dialogs"]');
+    this.framesButton = page.locator('a[href="/frames"]');
   }
 
   async verifyPageOpened(): Promise<void> {

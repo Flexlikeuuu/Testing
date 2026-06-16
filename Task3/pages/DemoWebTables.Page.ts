@@ -23,7 +23,7 @@ export class WebTablePage  extends BasePage {
     private readonly tableRow: Locator;
 
     constructor(page: Page) {
-        super(page, 'https://demoqa.com/webtables');
+        super(page, '/webtables');
         this.textCenter = page.locator('.text-center');
         this.addButton = page.locator('#addNewRecordButton');
         this.firstNameField = page.locator('#firstName');

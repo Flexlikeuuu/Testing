@@ -8,7 +8,7 @@ export class ModalsPage extends BasePage {
   private readonly closeModalButton: Locator;
 
   constructor(page: Page) {
-    super(page, "https://demoqa.com/modal-dialogs");
+    super(page, "/modal-dialogs");
     this.textCenter = page.locator(".text-center");
     this.smallModalButton = page.locator("#showSmallModal");
     this.smallModalText = page.locator(".modal-body");

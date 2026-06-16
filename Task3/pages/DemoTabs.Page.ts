@@ -10,7 +10,7 @@ export class TabsPage extends BasePage {
   private readonly tabUseTextBody: Locator;
 
   constructor(page: Page) {
-    super(page, "https://demoqa.com/tabs");
+    super(page, "/tabs");
     this.textCenter = page.locator(".text-center");
     this.originButton = page.locator("#demo-tab-origin");
     this.useButton = page.locator("#demo-tab-use");

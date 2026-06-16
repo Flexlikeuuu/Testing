@@ -1,5 +1,6 @@
 import { Locator, FrameLocator, Page } from '@playwright/test';
 import { BasePage } from './Base.Page';
+import { EXTERNAL_URLS } from '../data/urls';
 
 export class TinyHomePage extends BasePage {
 
@@ -10,7 +11,7 @@ export class TinyHomePage extends BasePage {
     private readonly editorText: Locator;
 
     constructor(page: Page) {
-        super(page, 'https://www.tiny.cloud/docs/tinymce/latest/classic-demo/');
+        super(page, EXTERNAL_URLS.tinyClassicDemo);
         this.editorFrame = page.frameLocator('.tox-edit-area__iframe');
         this.editorBody = this.editorFrame.locator('#tinymce');
         this.editButton = page.getByRole('menuitem', {name: 'Edit'});

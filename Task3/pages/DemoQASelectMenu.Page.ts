@@ -6,7 +6,7 @@ export class SelectMenuPage extends BasePage {
     private readonly oldStyleDropDown: Locator;
 
     constructor(page: Page) {
-        super(page, 'https://demoqa.com/select-menu');
+        super(page, '/select-menu');
         this.oldStyleDropDown = page.locator('#oldSelectMenu');
     }
 

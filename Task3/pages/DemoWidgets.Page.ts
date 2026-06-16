@@ -7,10 +7,10 @@ export class WidgetsPage extends BasePage {
   private readonly accordianButton: Locator;
 
   constructor(page: Page) {
-    super(page, "https://demoqa.com/widgets");
-    this.toolTipsButton = page.locator('//a[@href = "/tool-tips"]');
-    this.tabsButton = page.locator('//a[@href = "/tabs"]');
-    this.accordianButton = page.locator('//a[@href = "/accordian"]');
+    super(page, "/widgets");
+    this.toolTipsButton = page.locator('a[href="/tool-tips"]');
+    this.tabsButton = page.locator('a[href="/tabs"]');
+    this.accordianButton = page.locator('a[href="/accordian"]');
   }
 
   async verifyPageOpened(): Promise<void> {

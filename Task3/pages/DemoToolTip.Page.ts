@@ -7,7 +7,7 @@ export class ToolTipsPage extends BasePage {
   private readonly toolTip: Locator;
 
   constructor(page: Page) {
-    super(page, "https://demoqa.com/tool-tips");
+    super(page, "/tool-tips");
     this.textCenter = page.locator(".text-center");
     this.hoverButton = page.locator("#toolTipButton");
     this.toolTip = page.getByRole("tooltip");
