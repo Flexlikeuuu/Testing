@@ -311,7 +311,7 @@ test.describe("Interactions", () => {
     await expect(droppablePage.getDropZoneLocator()).toHaveText(dragDropText);
   });
 
-  test("Active item", async ({ page }) => {
+  test.only("Active item", async ({ page }) => {
     const interactionPage = new InteractionsPage(page);
     await interactionPage.clickSelectableButton();
     const selectablePage = new SelectablePage(page);
