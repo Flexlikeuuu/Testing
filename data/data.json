@@ -1,0 +1,13 @@
+{
+    "loginData" : {
+        "login": "standard_user",
+        "password": "secret_sauce"
+    },
+    "invalidData" : {
+        "username": "locked_out_user",
+        "password" : "secret_sauce"
+    },
+    "errorText" : "Epic sadface: Sorry, this user has been locked out.",
+    "finishText": "Hello World!",
+    "alertsResultText": "You clicked: Ok"
+}
